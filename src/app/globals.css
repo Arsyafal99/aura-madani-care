@@ -1,0 +1,2223 @@
+@import "tailwindcss";
+
+/* =========================================
+   AURA MADANI CARE
+   Responsive stylesheet — Figma reference
+========================================= */
+
+:root {
+  --navy: #183f63;
+  --navy-deep: #153957;
+  --blue: #4688bd;
+  --blue-soft: #eaf4fa;
+  --blue-pale: #f5f9fc;
+
+  --maroon: #941b2d;
+  --maroon-dark: #791526;
+
+  --yellow: #e8bb58;
+  --white: #ffffff;
+
+  --ink: #23384b;
+  --muted: #6c7883;
+  --line: #e4e9ed;
+  --surface: #f8fafb;
+
+  --radius-sm: 8px;
+  --radius-md: 13px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 4px 16px rgba(24, 63, 99, 0.05);
+  --shadow-md: 0 12px 30px rgba(24, 63, 99, 0.09);
+
+  --container: 1160px;
+}
+
+/* =========================================
+   RESET & GLOBAL
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+.container {
+  width: min(var(--container), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 76px 0;
+}
+
+.section-soft {
+  background: var(--blue-pale);
+}
+
+.page-main {
+  min-height: 60vh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   EYEBROW & SECTION HEADING
+========================================= */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: none;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-bottom: 32px;
+}
+
+.section-heading h2,
+.page-intro h1 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.5vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.section-heading p,
+.page-intro p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: var(--white);
+  background: var(--maroon);
+}
+
+.btn-primary:hover {
+  background: var(--maroon-dark);
+}
+
+.btn-secondary {
+  color: var(--navy);
+  background: var(--white);
+  border-color: #dce4e9;
+}
+
+.btn-secondary:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+
+.btn-blue {
+  color: var(--white);
+  background: var(--blue);
+}
+
+.btn-blue:hover {
+  background: var(--navy);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid rgba(24, 63, 99, 0.06);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 66px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 9px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.wordmark-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+  color: var(--maroon);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+}
+
+.wordmark-text {
+  display: flex;
+  flex-direction: column;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.wordmark-name {
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+.wordmark small,
+.wordmark-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nav a {
+  color: #384b5a;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--maroon);
+}
+
+.header-cta {
+  flex-shrink: 0;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  overflow: hidden;
+  background: #f7f9fa;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 58px;
+  padding-top: 46px;
+  padding-bottom: 48px;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.hero h1 {
+  max-width: 570px;
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4.1vw, 53px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 span {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero-copy {
+  max-width: 500px;
+  margin: 0;
+  color: #65727d;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-photo {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.3 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e5edf2;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-notice {
+  margin-top: 18px;
+}
+
+/* Informasi di bawah hero */
+
+.hero-info-band {
+  background: var(--blue-soft);
+}
+
+.hero-info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+  min-height: 58px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.hero-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hero-info-number {
+  flex-shrink: 0;
+  color: var(--maroon);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-info-text {
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PENDEKATAN SECTION
+========================================= */
+
+.approach-section {
+  background: var(--white);
+}
+
+.approach-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.approach-content h2 {
+  max-width: 480px;
+  margin: 0 0 15px;
+  color: var(--navy);
+  font-size: clamp(30px, 3.2vw, 39px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+
+.approach-content > p:not(.eyebrow) {
+  max-width: 500px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.approach-checklist {
+  display: grid;
+  gap: 18px;
+}
+
+.approach-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.approach-check {
+  display: flex;
+  flex: 0 0 17px;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  color: var(--maroon);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.approach-item p {
+  margin: 0;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* =========================================
+   LAYANAN UNGGULAN
+========================================= */
+
+.featured-services-section {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.featured-services-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.65fr;
+  align-items: center;
+  gap: 38px;
+}
+
+.featured-services-intro .eyebrow {
+  color: var(--yellow);
+}
+
+.featured-services-intro h2 {
+  max-width: 370px;
+  margin: 0 0 15px;
+  color: var(--white);
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.18;
+}
+
+.featured-services-intro > p:not(.eyebrow) {
+  max-width: 370px;
+  margin: 0;
+  color: #d9e5ee;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.featured-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.featured-service-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.featured-service-image {
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  overflow: hidden;
+  background: #e5edf2;
+}
+
+.featured-service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-service-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px 14px 15px;
+}
+
+.featured-service-content h3 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.featured-service-content p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.featured-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.featured-service-link:hover {
+  color: var(--maroon-dark);
+}
+
+/* =========================================
+   SEMUA LAYANAN
+========================================= */
+
+.home-services-section {
+  background: var(--white);
+}
+
+.home-services-heading {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.home-services-heading h2 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: clamp(30px, 3.4vw, 39px);
+  line-height: 1.15;
+}
+
+.home-services-heading > p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.home-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.home-service-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f7f9fa;
+}
+
+.home-service-image {
+  width: 100%;
+  aspect-ratio: 1.7 / 1;
+  overflow: hidden;
+  background: #e8eef2;
+}
+
+.home-service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-service-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 14px 16px;
+}
+
+.home-service-content h3 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.home-service-content > p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.home-service-price {
+  margin-bottom: 7px;
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.home-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.home-service-link:hover {
+  color: var(--maroon-dark);
+}
+
+/* =========================================
+   SERVICE CARD — HALAMAN LAYANAN
+========================================= */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card-grid-featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-card {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.service-card-featured {
+  border-color: rgba(70, 136, 189, 0.35);
+}
+
+.service-image-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+  overflow: hidden;
+  background: #e8eef2;
+}
+
+.service-image {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+
+.service-card .service-image {
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.025);
+}
+
+.service-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--navy);
+  background: var(--yellow);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.service-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.service-content h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.service-content p,
+.service-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.service-description {
+  flex: 1;
+}
+
+.service-visit-note {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  color: #76591b;
+  background: #fbf3df;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.service-price,
+.package-price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+  margin-bottom: 16px;
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.service-price-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.service-price strong,
+.package-price strong {
+  color: var(--maroon);
+  font-size: 18px;
+}
+
+.service-cta,
+.service-content .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* =========================================
+   PAKET PERAWATAN
+========================================= */
+
+.package-section {
+  background: var(--blue-soft);
+}
+
+.package-heading {
+  margin-bottom: 26px;
+}
+
+.package-heading h2 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: clamp(30px, 3.3vw, 39px);
+  line-height: 1.15;
+}
+
+.package-heading > p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.figma-package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.figma-package-card {
+  display: flex;
+  min-width: 0;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px;
+  border: 1px solid rgba(24, 63, 99, 0.04);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 3px 12px rgba(24, 63, 99, 0.035);
+}
+
+.figma-package-number {
+  margin-bottom: 10px;
+  color: var(--blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.figma-package-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.figma-package-card > p {
+  margin: 0 0 13px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.figma-package-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.figma-package-link:hover {
+  color: var(--maroon-dark);
+}
+
+.figma-package-link.disabled {
+  color: var(--muted);
+}
+
+/* Paket lama — halaman katalog */
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.package-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.package-card.featured {
+  border: 2px solid var(--maroon);
+}
+
+.package-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 22px;
+}
+
+.package-card .service-image {
+  height: 175px;
+}
+
+.package-content h3,
+.package-card h3 {
+  margin: 0 0 9px;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.package-content > p,
+.package-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.package-content > p {
+  flex: 1;
+}
+
+.package-info {
+  margin: 14px 0;
+  padding: 15px;
+  border-left: 3px solid var(--yellow);
+  border-radius: 8px;
+  background: var(--blue-pale);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.package-info h4 {
+  margin: 0 0 9px;
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+}
+
+.package-info ul,
+.package-card ul {
+  margin: 8px 0 0;
+  padding-left: 19px;
+}
+
+.package-info li + li {
+  margin-top: 5px;
+}
+
+.package-detail {
+  margin: 0 0 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.package-detail p {
+  margin: 0 0 5px;
+  font-size: 12px;
+}
+
+.package-detail p:last-child {
+  margin-bottom: 0;
+}
+
+.package-content .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* =========================================
+   CARA PEMESANAN
+========================================= */
+
+.booking-steps-section {
+  background: var(--white);
+}
+
+.booking-steps-heading {
+  margin-bottom: 30px;
+}
+
+.booking-steps-heading h2 {
+  max-width: 700px;
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(30px, 3.3vw, 39px);
+  line-height: 1.16;
+}
+
+.booking-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-step {
+  min-width: 0;
+}
+
+.booking-step-number {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--maroon);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.booking-step h3 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.booking-step p {
+  max-width: 290px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CAKUPAN WILAYAH
+========================================= */
+
+.coverage-section {
+  background: var(--blue-soft);
+}
+
+.coverage-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.coverage-heading h2 {
+  max-width: 480px;
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(30px, 3.2vw, 39px);
+  line-height: 1.16;
+}
+
+.coverage-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.coverage-content p {
+  margin: 0;
+  color: #526474;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.coverage-cta {
+  min-width: 155px;
+}
+
+/* =========================================
+   TENTANG KAMI
+========================================= */
+
+.about-section {
+  background: var(--white);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 42px;
+}
+
+.about-image-wrap {
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #e8eef2;
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-content h2 {
+  max-width: 510px;
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-size: clamp(29px, 3.1vw, 38px);
+  line-height: 1.16;
+}
+
+.about-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.about-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0 0;
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Kompatibilitas layout About lama */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.about-photo {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.about-copy h2 {
+  color: var(--navy);
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.about-copy p {
+  color: var(--muted);
+}
+
+.benefit-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.benefit-dot {
+  color: var(--maroon);
+  font-weight: 800;
+}
+
+/* =========================================
+   FAQ
+========================================= */
+
+.faq-section {
+  background: #f8fafb;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: 60px;
+}
+
+.faq-intro h2 {
+  max-width: 420px;
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: clamp(29px, 3vw, 37px);
+  line-height: 1.18;
+}
+
+.faq-intro > p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0;
+}
+
+.faq-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #e3e8ec;
+}
+
+.faq-item:first-child {
+  padding-top: 0;
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   CTA BANNER
+========================================= */
+
+.cta-section {
+  padding: 36px 0;
+  color: var(--white);
+  background: var(--maroon);
+}
+
+.cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cta-content h2 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.cta-button {
+  flex-shrink: 0;
+  min-width: 170px;
+  color: var(--maroon);
+  background: var(--white);
+}
+
+.cta-button:hover {
+  color: var(--maroon-dark);
+  background: #f7f0f1;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  padding: 42px 0 22px;
+  color: var(--white);
+  background: var(--navy);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.75fr 1fr;
+  gap: 60px;
+}
+
+.footer-brand {
+  max-width: 340px;
+}
+
+.footer-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  color: var(--white);
+}
+
+.footer-brand-name {
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.footer-brand-subtitle {
+  margin-top: 5px;
+  color: #d8e4ec;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.footer-brand p,
+.footer-contact p {
+  max-width: 320px;
+  margin: 0;
+  color: #d1deE8;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.footer-navigation h3,
+.footer-contact h3 {
+  margin: 0 0 12px;
+  color: var(--yellow);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.footer-links {
+  display: grid;
+  gap: 7px;
+}
+
+.footer-links a,
+.footer-contact-link,
+.footer-contact-unavailable {
+  color: #d1dee8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.footer-links a:hover,
+.footer-contact-link:hover {
+  color: var(--yellow);
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.footer-contact-unavailable {
+  display: inline-block;
+  margin-top: 12px;
+  opacity: 0.7;
+}
+
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #c0d0dc;
+  font-size: 9px;
+}
+
+/* =========================================
+   PAGE INTRO — HALAMAN LAIN
+========================================= */
+
+.page-intro {
+  padding: 55px 0 35px;
+  background: var(--blue-pale);
+}
+
+.page-intro h1 {
+  max-width: 800px;
+  color: var(--navy);
+  font-size: clamp(34px, 4vw, 48px);
+}
+
+.page-intro h1 span {
+  color: var(--maroon);
+}
+
+.page-intro p:not(.eyebrow) {
+  max-width: 700px;
+  line-height: 1.8;
+}
+
+.page-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.notice {
+  max-width: 560px;
+  padding: 13px 15px;
+  border: 1px solid #ecdcae;
+  border-radius: 9px;
+  color: #71591d;
+  background: #fcf7e9;
+  font-size: 11px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 960px) {
+  .container {
+    width: min(100% - 40px, var(--container));
+  }
+
+  /* Header tablet */
+  .header-inner {
+    min-height: 60px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: flex;
+    width: 38px;
+    height: 38px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+  }
+
+  .mobile-menu span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--navy);
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .mobile-menu.active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu.active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px max(20px, calc((100% - var(--container)) / 2)) 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: 0 12px 24px rgba(24, 63, 99, 0.08);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .mobile-nav.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobile-nav > a:not(.btn) {
+    padding: 12px 5px;
+    border-bottom: 1px solid #edf0f3;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .mobile-nav-cta {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  /* Hero tablet */
+  .hero-grid {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 25px;
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 4.5vw, 43px);
+  }
+
+  .hero-copy {
+    font-size: 11px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    margin-top: 17px;
+  }
+
+  .hero-actions .btn {
+    min-height: 40px;
+    padding: 9px 15px;
+    font-size: 10px;
+  }
+
+  .hero-photo {
+    aspect-ratio: 0.95 / 1;
+  }
+
+  .hero-info-strip {
+    gap: 12px;
+  }
+
+  .hero-info-item {
+    gap: 6px;
+  }
+
+  .hero-info-text {
+    font-size: 9px;
+  }
+
+  /* Sections tablet */
+  .section {
+    padding: 58px 0;
+  }
+
+  .approach-layout {
+    gap: 30px;
+  }
+
+  .featured-services-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .featured-services-intro h2 {
+    max-width: 600px;
+  }
+
+  .featured-services-intro > p:not(.eyebrow) {
+    max-width: 650px;
+  }
+
+  .home-services-grid {
+    gap: 14px;
+  }
+
+  .home-service-content {
+    padding: 12px;
+  }
+
+  .figma-package-grid {
+    gap: 12px;
+  }
+
+  .figma-package-card {
+    padding: 14px;
+  }
+
+  .coverage-layout {
+    gap: 25px;
+  }
+
+  .about-layout {
+    gap: 24px;
+  }
+
+  .faq-layout {
+    gap: 30px;
+  }
+
+  .footer-grid {
+    gap: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 68px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  /* Header mobile */
+  .header-inner {
+    min-height: 55px;
+    gap: 10px;
+  }
+
+  .wordmark-name {
+    font-size: 19px;
+  }
+
+  .wordmark small,
+  .wordmark-subtitle {
+    font-size: 6px;
+  }
+
+  .mobile-menu {
+    width: 35px;
+    height: 35px;
+    padding: 8px;
+  }
+
+  .mobile-nav {
+    padding: 8px 16px 16px;
+  }
+
+  /* Hero mobile */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 30px;
+    padding-bottom: 23px;
+  }
+
+  .hero h1 {
+    max-width: 500px;
+    margin-bottom: 12px;
+    font-size: clamp(34px, 9vw, 43px);
+    line-height: 1.08;
+  }
+
+  .hero-copy {
+    max-width: 520px;
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 17px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .hero-photo {
+    aspect-ratio: 1.45 / 1;
+    border-radius: 8px;
+  }
+
+  .hero-info-strip {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .hero-info-item {
+    min-height: 27px;
+    gap: 9px;
+  }
+
+  .hero-info-number,
+  .hero-info-text {
+    font-size: 10px;
+  }
+
+  /* Pendekatan mobile */
+  .approach-layout {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .approach-content h2 {
+    max-width: 420px;
+    font-size: 30px;
+  }
+
+  .approach-content > p:not(.eyebrow) {
+    font-size: 11px;
+  }
+
+  .approach-checklist {
+    gap: 14px;
+  }
+
+  .approach-item p {
+    font-size: 11px;
+  }
+
+  /* Layanan unggulan mobile */
+  .featured-services-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .featured-services-intro h2 {
+    max-width: 430px;
+    font-size: 30px;
+  }
+
+  .featured-services-intro > p:not(.eyebrow) {
+    font-size: 11px;
+  }
+
+  .featured-services-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .featured-service-image {
+    aspect-ratio: 1.8 / 1;
+  }
+
+  .featured-service-content {
+    padding: 12px 13px 14px;
+  }
+
+  .featured-service-content h3 {
+    font-size: 13px;
+  }
+
+  .featured-service-content p,
+  .featured-service-link {
+    font-size: 10px;
+  }
+
+  /* Semua layanan mobile */
+  .home-services-heading {
+    margin-bottom: 20px;
+  }
+
+  .home-services-heading h2 {
+    font-size: 30px;
+  }
+
+  .home-services-heading > p:not(.eyebrow) {
+    font-size: 11px;
+  }
+
+  .home-services-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .home-service-image {
+    aspect-ratio: 1.65 / 1;
+  }
+
+  .home-service-content {
+    padding: 13px;
+  }
+
+  .home-service-content h3 {
+    font-size: 13px;
+  }
+
+  .home-service-content > p,
+  .home-service-price,
+  .home-service-link {
+    font-size: 10px;
+  }
+
+  /* Service catalog mobile */
+  .card-grid,
+  .card-grid-featured,
+  .package-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .service-image {
+    height: 195px;
+  }
+
+  .service-content {
+    padding: 17px;
+  }
+
+  /* Paket mobile */
+  .package-heading {
+    margin-bottom: 20px;
+  }
+
+  .package-heading h2 {
+    font-size: 30px;
+  }
+
+  .package-heading > p:not(.eyebrow) {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .figma-package-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .figma-package-card {
+    min-height: 140px;
+    padding: 15px;
+  }
+
+  .figma-package-card h3 {
+    font-size: 13px;
+  }
+
+  .package-content {
+    padding: 17px;
+  }
+
+  /* Cara pemesanan mobile */
+  .booking-steps-heading {
+    margin-bottom: 23px;
+  }
+
+  .booking-steps-heading h2 {
+    font-size: 30px;
+  }
+
+  .booking-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .booking-step-number {
+    margin-bottom: 5px;
+    font-size: 18px;
+  }
+
+  .booking-step h3 {
+    font-size: 12px;
+  }
+
+  .booking-step p {
+    font-size: 10px;
+  }
+
+  /* Cakupan wilayah mobile */
+  .coverage-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .coverage-heading h2 {
+    font-size: 30px;
+  }
+
+  .coverage-content {
+    gap: 13px;
+  }
+
+  .coverage-content p {
+    font-size: 11px;
+  }
+
+  .coverage-cta {
+    width: 100%;
+  }
+
+  /* Tentang kami mobile */
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-image-wrap {
+    aspect-ratio: 1.4 / 1;
+  }
+
+  .about-content h2 {
+    font-size: 30px;
+  }
+
+  .about-description {
+    font-size: 11px;
+  }
+
+  .about-values {
+    font-size: 10px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .about-photo {
+    height: 245px;
+  }
+
+  /* FAQ mobile */
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .faq-intro h2 {
+    font-size: 30px;
+  }
+
+  .faq-intro > p:not(.eyebrow) {
+    font-size: 10px;
+  }
+
+  .faq-item {
+    padding: 13px 0;
+  }
+
+  .faq-item h3 {
+    font-size: 11px;
+  }
+
+  .faq-item p {
+    font-size: 10px;
+  }
+
+  /* CTA mobile */
+  .cta-section {
+    padding: 29px 0;
+  }
+
+  .cta-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .cta-content h2 {
+    font-size: 27px;
+  }
+
+  .cta-button {
+    width: 100%;
+  }
+
+  /* Footer mobile */
+  .footer {
+    padding: 32px 0 18px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .footer-brand p,
+  .footer-contact p {
+    font-size: 10px;
+  }
+
+  .footer-navigation h3,
+  .footer-contact h3 {
+    margin-bottom: 9px;
+  }
+
+  .footer-links {
+    gap: 6px;
+  }
+
+  .footer-links a,
+  .footer-contact-link,
+  .footer-contact-unavailable {
+    font-size: 10px;
+  }
+
+  .footer-bottom {
+    margin-top: 23px;
+    padding-top: 14px;
+    font-size: 9px;
+  }
+
+  /* Page lain */
+  .page-intro {
+    padding: 36px 0 25px;
+  }
+
+  .page-intro h1 {
+    font-size: 34px;
+  }
+
+  .page-intro p:not(.eyebrow) {
+    font-size: 11px;
+  }
+
+  .page-intro-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .page-intro-actions .btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 26px);
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .approach-content h2,
+  .featured-services-intro h2,
+  .home-services-heading h2,
+  .package-heading h2,
+  .booking-steps-heading h2,
+  .coverage-heading h2,
+  .about-content h2,
+  .faq-intro h2 {
+    font-size: 27px;
+  }
+
+  .cta-content h2 {
+    font-size: 24px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Official Aura Madani Care logo */
+.header-logo {
+  display: block;
+  width: clamp(180px, 19vw, 250px);
+  height: auto;
+  object-fit: contain;
+}
+.footer-logo {
+  display: block;
+  width: 112px;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .header-logo { width: 172px; }
+  .footer-logo { width: 96px; }
+}
+
+
+/* =========================================
+   PENYESUAIAN KETERBACAAN & KONSISTENSI
+   ========================================= */
+
+body {
+  font-size: 16px;
+}
+
+.hero-copy,
+.approach-content > p:not(.eyebrow),
+.featured-services-intro > p:not(.eyebrow),
+.home-services-heading > p:not(.eyebrow),
+.home-service-content > p,
+.home-service-price,
+.home-service-link,
+.featured-service-content p,
+.featured-service-link,
+.coverage-content p,
+.about-description,
+.faq-intro > p:not(.eyebrow),
+.faq-item p,
+.booking-step p,
+.page-intro p:not(.eyebrow),
+.notice {
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .hero-copy,
+  .approach-content > p:not(.eyebrow),
+  .featured-services-intro > p:not(.eyebrow),
+  .home-services-heading > p:not(.eyebrow),
+  .home-service-content > p,
+  .home-service-price,
+  .home-service-link,
+  .featured-service-content p,
+  .featured-service-link,
+  .coverage-content p,
+  .about-description,
+  .faq-intro > p:not(.eyebrow),
+  .faq-item p,
+  .booking-step p,
+  .page-intro p:not(.eyebrow),
+  .notice {
+    font-size: 12px;
+  }
+
+  .hero-info-number,
+  .hero-info-text {
+    font-size: 12px;
+  }
+
+  .faq-item h3,
+  .booking-step h3,
+  .home-service-content h3,
+  .featured-service-content h3 {
+    font-size: 14px;
+  }
+}
+
+.mobile-menu {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.header-logo,
+.footer-logo {
+  height: auto;
+  object-fit: contain;
+}
