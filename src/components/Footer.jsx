@@ -28,7 +28,7 @@ export default function Footer() {
               <img
                 className="footer-logo"
                 src="/images/brand/Log-Footer.webp"
-                alt="Logo Aura Madani Care"
+                alt="Simbol Aura Madani Care"
                 width="674"
                 height="662"
               />
@@ -37,6 +37,7 @@ export default function Footer() {
                 <strong className="footer-brand-name">
                   Aura Madani Care
                 </strong>
+
                 <span className="footer-brand-subtitle">
                   Layanan Kesehatan dari Rumah
                 </span>
